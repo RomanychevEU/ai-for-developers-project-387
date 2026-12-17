@@ -51,6 +51,15 @@ npm start
 
 [Текущие задачи](https://github.com/RomanychevEU/ai-for-developers-project-387/issues) · [Карта решений проекта 386](https://github.com/RomanychevEU/ai-for-developers-project-386/issues/1) · [Спецификация и тикеты проекта 386](https://github.com/RomanychevEU/ai-for-developers-project-386/issues/6) · [Контракт и сценарии](docs/spec.md) · [Словарь](GLOSSARY.md) · [Решения](docs/adr/)
 
+## Агент в GitHub Actions
+
+[Calendar agent](.github/workflows/calendar-agent.yml) запускает Qwen3 4B через Ollama на временном раннере. Вместо OpenCode используем [скрипт Node.js](.github/agent.mjs), который читает обсуждение, правила трекера, спецификацию календаря и код списка записей. Отдельный ключ модели не нужен. Код по согласованным тикетам реализует Codex локально.
+
+- При открытии issue владельцем запускается предварительный разбор. Готовые спецификации и тикеты с меткой `ready-for-agent` или `ready-for-human` пропускаются.
+- В новом комментарии к issue или PR владелец может написать `/agent triage` или `/agent объясни это обращение`. Для публикации спецификации вызовите `/agent to-spec` в исходном обсуждении. После её проверки вызовите `/agent to-tickets` в спецификации для создания последовательных тикетов.
+- Агент отвечает в обсуждении. [Журнал запусков](https://github.com/RomanychevEU/ai-for-developers-project-387/actions/workflows/calendar-agent.yml) показывает результат или причину пропуска. Боты и сторонние авторы не запускают модель. На одно обсуждение выполняется один запуск одновременно, лимит 18 минут.
+- Раннер восстанавливает навыки из skills-lock.json. Запись в Issues выполняется через встроенный `GITHUB_TOKEN`, созданные им задачи не запускают новый workflow. Модель не выполняет команды и не получает токен. Раннер читает основную ветку, код из PR не запускает.
+
 ## Публикация на Render
 
 [Конфигурация Codex](.codex/config.toml) задаёт [Render MCP](https://render.com/docs/mcp-server) и публичный идентификатор OAuth. Откройте проект как доверенный и выполните `codex mcp get render`. Если локальная конфигурация не подхватилась, добавьте подключение командой `codex mcp add render --url https://mcp.render.com/mcp --oauth-client-id codex`. Для входа выполните `codex mcp login render` и подтвердите доступ в браузере. Не добавляйте в репозиторий данные сессии или ключи.
