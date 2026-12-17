@@ -23,10 +23,20 @@ export async function renderBookingList(
 			return;
 		}
 		const names = new Map(meetingTypes.map(({ id, name }) => [id, name]));
+		const label = document.createElement("label");
+		label.className = "booking-filter";
+		label.textContent = "Тип встречи";
+		const select = document.createElement("select");
+		select.add(new Option("Все типы", ""));
+		for (const { id, name } of meetingTypes) {
+			select.add(new Option(name, id));
+		}
+		label.append(select);
+
 		const list = document.createElement("ul");
 		list.className = "booking-list";
 		list.setAttribute("aria-labelledby", "owner-bookings-heading");
-		for (const booking of bookings) {
+		const entries = bookings.map((booking) => {
 			const item = document.createElement("li");
 			const time = document.createElement("time");
 			time.dateTime = booking.start;
@@ -40,9 +50,18 @@ export async function renderBookingList(
 			email.textContent = booking.email;
 			guest.append(name, email);
 			item.append(time, meeting, guest);
-			list.append(item);
-		}
-		status.replaceWith(list);
+			return { typeId: booking.typeId, item };
+		});
+
+		list.append(...entries.map(({ item }) => item));
+		select.addEventListener("change", () => {
+			const selectedType = select.value;
+			const visible = entries.filter(
+				({ typeId }) => !selectedType || typeId === selectedType,
+			);
+			list.replaceChildren(...visible.map(({ item }) => item));
+		});
+		status.replaceWith(label, list);
 	} catch {
 		status.textContent = "Не удалось загрузить записи.";
 	}
