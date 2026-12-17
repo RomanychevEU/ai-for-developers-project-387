@@ -1,0 +1,37 @@
+name: Browser evidence
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+      - run: npm ci && npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Verify booking and owner journeys
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git rev-parse HEAD > HEAD.txt
+          test "$(cat HEAD.txt)" = "$EXPECTED"
+          npx playwright test e2e/booking-filter.spec.ts e2e/booking.spec.ts --trace on --reporter=list | tee result.txt
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-${{ github.event.pull_request.head.sha }}
+          path: |
+            HEAD.txt
+            result.txt
+            test-results/**/trace.zip

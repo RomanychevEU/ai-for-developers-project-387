@@ -25,8 +25,13 @@ const prompt = [
   task === "triage" ? skill.split("## Invocation")[0] : skill, context, issue.slice(-12000),
   publish ? 'Верни JSON вида {"issues":[{"title":"...","body":"..."}]}.' : "Верни короткий комментарий Markdown без упоминаний пользователей.",
 ].join("\n\n");
-const answer = askQwen(prompt, { json: publish, limit: publish ? 1800 : 420 });
+const fields = task === "triage" ? ["Что есть", "Категория", "Вопросы", "Следующий шаг"] : ["Ответ"];
+const answer = askQwen(prompt, { json: publish, fields: publish ? undefined : fields, limit: publish ? 1800 : 600 });
 let comment = answer;
+if (!publish) {
+  const data = JSON.parse(answer);
+  comment = fields.map(key => `**${key}**\n${data[key]}`).join("\n\n");
+}
 if (publish) {
   const { issues } = JSON.parse(answer);
   if (!Array.isArray(issues) || issues.length < 1 || issues.length > 4 ||
