@@ -20,9 +20,30 @@ export function renderBookingList(
 	select.add(new Option("Все типы", ""));
 	label.append(select);
 	const names = new Map<string, string>();
-	const addType = ({ id, name }: MeetingType) => {
+	const optionsByName = new Map<
+		string,
+		Map<MeetingType["duration"], HTMLOptionElement[]>
+	>();
+	const addType = ({ id, name, duration }: MeetingType) => {
+		const option = new Option(name, id);
 		names.set(id, name);
-		select.add(new Option(name, id));
+		select.add(option);
+
+		const durations = optionsByName.get(name);
+		if (!durations) {
+			optionsByName.set(name, new Map([[duration, [option]]]));
+			return;
+		}
+
+		const sameDuration = durations.get(duration) ?? [];
+		sameDuration.push(option);
+		durations.set(duration, sameDuration);
+		for (const [minutes, options] of durations) {
+			options.forEach((entry, index) => {
+				const ordinal = options.length > 1 ? `, №${index + 1}` : "";
+				entry.text = `${name} (${minutes} мин${ordinal})`;
+			});
+		}
 	};
 
 	void Promise.all([
