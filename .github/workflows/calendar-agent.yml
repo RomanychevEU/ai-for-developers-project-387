@@ -45,12 +45,8 @@ jobs:
           for skill in triage to-spec to-tickets implement-spec; do
             test -s ".agents/skills/$skill/SKILL.md"
           done
-      - name: Start Ollama on the runner
+      - uses: ./.github/actions/ollama
         timeout-minutes: 6
-        run: |
-          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.40.23
-          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:11434/api/version
-          docker exec ollama ollama pull qwen3:4b
       - name: Process issue or command
         timeout-minutes: 10
         env:
