@@ -1,0 +1,139 @@
+.booking-feedback:has(:not(:empty)) {
+	margin-top: 28px;
+}
+
+.booking-form,
+.booking-confirmation {
+	padding: clamp(16px, 4vw, 28px);
+	border: 1px solid #d9ddd5;
+	border-radius: 16px;
+	background: #fff;
+	overflow-wrap: anywhere;
+}
+
+.booking-form {
+	margin: 0 0 48px;
+	background: #f2f4f1;
+}
+
+.booking-form h3,
+.booking-confirmation h3 {
+	margin: 0;
+	font-size: 26px;
+}
+
+.booking-summary,
+.booking-hint,
+.booking-confirmation p {
+	max-width: none;
+	margin: 8px 0 0;
+	font-size: 16px;
+}
+
+.booking-summary {
+	color: #18583f;
+	font-weight: 650;
+}
+
+.booking-fields {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	margin: 18px 0;
+}
+
+.booking-fields label {
+	display: grid;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.booking-fields input {
+	width: 100%;
+	padding: 10px 12px;
+	border: 1px solid #aebeb5;
+	border-radius: 8px;
+	background: #fff;
+	color: inherit;
+	font: inherit;
+}
+
+.booking-form button:disabled {
+	opacity: 0.7;
+	cursor: wait;
+}
+
+.booking-error {
+	max-width: none;
+	margin: 12px 0 0;
+	color: #983516;
+	font-size: 16px;
+	font-weight: 650;
+}
+
+.booking-feedback .booking-error {
+	padding: 14px 18px;
+	border: 1px solid #ebbaaa;
+	border-radius: 12px;
+	background: #fff2ec;
+}
+
+.booking-confirmation {
+	border-color: #b0cdb8;
+	background: #dfeddd;
+}
+
+.booking-error:empty,
+.booking-confirmation:empty {
+	display: none;
+}
+
+.catalog button[aria-pressed="true"] {
+	background: #dfeddd;
+	color: #18583f;
+}
+
+.owner-bookings {
+	margin-top: 32px;
+}
+
+.booking-list {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.booking-list li {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-items: center;
+	gap: 16px;
+	padding: 18px 24px;
+	border: 1px solid #d9ddd5;
+	border-radius: 12px;
+	background: #fff;
+	overflow-wrap: anywhere;
+}
+
+.booking-list time {
+	color: #18583f;
+	font-weight: 650;
+}
+
+.booking-list h3 {
+	margin: 0;
+	font-size: 22px;
+}
+
+@media (max-width: 580px) {
+	.booking-fields,
+	.booking-list li {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.booking-list li {
+		gap: 8px;
+	}
+}

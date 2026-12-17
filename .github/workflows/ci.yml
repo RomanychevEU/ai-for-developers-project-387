@@ -1,0 +1,18 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run generate
+      - run: test -z "$(git status --porcelain -- contract/openapi.json src/generated)"
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
