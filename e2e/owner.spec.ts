@@ -16,7 +16,9 @@ test("владелец публикует тип встречи, который 
 
 	const published = catalog
 		.getByRole("listitem")
-		.filter({ hasText: "Разбор проекта" });
+		.filter({
+			has: page.getByRole("heading", { name: "Разбор проекта", exact: true }),
+		});
 	await expect(published.getByText("Обсудим текущий план.")).toBeVisible();
 	await expect(published.getByText("30 мин")).toBeVisible();
 	await expect(form.getByLabel("Название")).toBeEmpty();
@@ -25,7 +27,7 @@ test("владелец публикует тип встречи, который 
 	await expect(
 		page
 			.getByRole("list", { name: "Типы встреч" })
-			.getByText("Разбор проекта", { exact: true }),
+			.getByRole("heading", { name: "Разбор проекта", exact: true }),
 	).toBeVisible();
 });
 
