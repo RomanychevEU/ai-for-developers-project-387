@@ -40,9 +40,16 @@ jobs:
           path: |
             ${{ runner.temp }}/audit.json
             ${{ runner.temp }}/lock.sha256
+      - name: Check existing issues before downloading the model
+        id: preflight
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node .github/audit.mjs --preflight
       - uses: ./.github/actions/ollama
+        if: steps.preflight.outputs.analyse == 'true'
         timeout-minutes: 6
       - name: Analyse report and publish new findings
+        if: steps.preflight.outputs.analyse == 'true'
         timeout-minutes: 10
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
