@@ -20,7 +20,7 @@ export function askQwen(prompt, { json = false, fields, limit = 650 } = {}) {
 			{
 				encoding: "utf8",
 				input: JSON.stringify({
-					model: "qwen3:4b",
+					model: process.env.OLLAMA_MODEL ?? "qwen3:4b",
 					stream: false,
 					think: false,
 					...(json && { format: "json" }),
