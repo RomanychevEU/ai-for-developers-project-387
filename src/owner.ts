@@ -57,7 +57,7 @@ export function renderOwner(root: HTMLElement) {
 	const types = listMeetingTypes({ throwOnError: true }).then(
 		({ data }) => data,
 	);
-	void renderBookingList(
+	const addTypeToFilter = renderBookingList(
 		root.querySelector(".owner-bookings") as HTMLElement,
 		types,
 	);
@@ -88,6 +88,7 @@ export function renderOwner(root: HTMLElement) {
 			const { data, error } = await createMeetingType({ body });
 			if (data) {
 				appendType(catalog, data);
+				addTypeToFilter(data);
 				form.reset();
 				status.textContent = "Тип встречи опубликован.";
 			} else {

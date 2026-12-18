@@ -97,6 +97,11 @@
 	margin-top: 32px;
 }
 
+.booking-filter {
+	width: min(100%, 320px);
+	margin-bottom: 16px;
+}
+
 .booking-list {
 	display: grid;
 	gap: 12px;
